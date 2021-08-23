@@ -1,5 +1,3 @@
-# GDScript Toolkit
-
 This project provides a set of tools for daily work with `GDScript` in Godot `3.x` releases.
 
 At the moment it provides:
@@ -10,11 +8,11 @@ At the moment it provides:
 - **emacs mode** - module that allows one to format GDScript buffers inplace.
 - **VSCode extension** - extension that allows one to format and re-order GDScript code within Visual Studio Code.
 
-# Topics
+## Topics
 
 - [Installation](Installation)
 
-# Quickstart
+## Quickstart
 
 - Install the latest stable version:
 ```
