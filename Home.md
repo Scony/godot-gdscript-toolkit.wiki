@@ -11,7 +11,8 @@ At the moment it provides:
 ## Topics
 
 - [Installation](Installation)
-- [Installation](Parser - `gdparse`)
+- [Installation](Parser)
+- [Installation](Linter)
 
 ## Quickstart
 
