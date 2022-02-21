@@ -52,7 +52,7 @@ From now on, linter will use this config file to override the default config.
 
 The linter checks are divided into categories:
 
-- *name checks* - the checks which are checking the naming conventions as per [https://docs.godotengine.org/pl/stable/tutorials/scripting/gdscript/gdscript_styleguide.html](GDScript style guide)
+- *name checks* - the checks which are checking the naming conventions as per [GDScript style guide](https://docs.godotengine.org/pl/stable/tutorials/scripting/gdscript/gdscript_styleguide.html)
 - *basic checks* - checks for very basic problems
 - *class checks* - checks for problems related to classes
 - *design checks* - checks for problems related to classes/functions design
