@@ -20,6 +20,25 @@ misc/MarkovianPCG.gd:96: Error: Function argument name "aOrigin" is not valid (f
 misc/MarkovianPCG.gd:96: Error: Function argument name "aPos" is not valid (function-argument-name)
 ```
 
+## Disabling checks on demand
+
+In case of `gdlint` bugs or work-in-progress code it may be necessary to disable some checks. Each check can be disabled single time using `gdlint:ignore` comment:
+
+```
+# gdlint:ignore = function-name , function-argument-name
+func SomeWrongName(someArg):
+    assert(someArg > 0)
+```
+
+In case some checks must be disabled in larger file area, the `gdlint: disable` (with optional `gdlint: enable`) comment may be used:
+
+```
+# gdlint: disable=function-name
+func SomeWrongName():
+    pass
+# gdlint: enable=function-name
+```
+
 ## Tweaking default check settings
 
 To tweak the default check settings, you can dump the default config to a file:
@@ -52,58 +71,68 @@ From now on, linter will use this config file to override the default config.
 
 The linter checks are divided into categories:
 
-- *name checks* - the checks which are checking the naming conventions as per [GDScript style guide](https://docs.godotengine.org/pl/stable/tutorials/scripting/gdscript/gdscript_styleguide.html)
-- *basic checks* - checks for very basic problems
-- *class checks* - checks for problems related to classes
-- *design checks* - checks for problems related to classes/functions design
-- *format checks* - checks for file structure problems
-- *misc checks* - other checks
+- **name checks** - the checks which are checking the naming conventions as per [GDScript style guide](https://docs.godotengine.org/pl/stable/tutorials/scripting/gdscript/gdscript_styleguide.html)
+- **basic checks** - checks for very basic problems
+- **class checks** - checks for problems related to classes
+- **design checks** - checks for problems related to classes/functions design
+- **format checks** - checks for file structure problems
+- **misc checks** - other checks
 
 ### Name checks
 
-- `function-name`
-- `class-name`
-- `sub-class-name`
-- `signal-name`
-- `class-variable-name`
-- `class-load-variable-name`
-- `function-variable-name`
-- `function-preload-variable-name`
-- `function-argument-name`
-- `loop-variable-name`
-- `enum-name`
-- `enum-element-name`
-- `constant-name`
-- `load-constant-name`
+- `function-name` - validates if function name conforms to `snake_case`, `_prive_snake_case`, or `_on_PascalCase_snake_case`.
+- `class-name` - validates if class name conforms to `PascalCase`.
+- `sub-class-name` - validates if class name conforms to `_PrivatePascalCase`.
+- `signal-name` - validates if signal name conforms to `PascalCase`.
+- `class-variable-name` - validates if class variable name conforms to `snake_case` or `_private_snake_case`.
+- `class-load-variable-name` - validates if class load variable (`var variable = load(...)`) name conforms to `PascalCase`, `snake_case` or `private_snake_case`.
+- `function-variable-name` - validates if function variable name conforms to `snake_case`.
+- `function-preload-variable-name` - validates if function preload variable (`var Variable = preload(...)`) name conforms to `PascalCase`.
+- `function-argument-name` - validates if function argument (formal parameter) name conforms to `snake_case` or `_private_snake_case`.
+- `loop-variable-name` - validates if loop variable name conforms to `snake_case` or `_private_snake_case`.
+- `enum-name` - validates if enum name conforms to `PascalCase`.
+- `enum-element-name` - validates if enum element name conforms to `UPPER_SNAKE_CASE`.
+- `constant-name`- validates if constant name conforms to `UPPER_SNAKE_CASE`.
+- `load-constant-name` - validates if load constant (`const constant = load(...)`) name conforms to `PascalCase`, `snake_case` or `private_snake_case`.
 
 ### Basic checks
 
-- `duplicated-load`
-- `expression-not-assigned`
-- `unnecessary-pass`
-- `unused-argument`
-- `comparison-with-itself`
+- `duplicated-load` - copy-pasted `load(...)` for the same path e.g. `load("res://asdf.tscn")` in multiple places. To fix, simply extract string to constant.
+- `expression-not-assigned` - standalone expression like `1 + 1` which is not used in any way. To fix, simply remove that expression.
+- `unnecessary-pass` - `pass` which is not the only expression on class or function body. To fix, simple remove that `pass` statement.
+- `unused-argument` - unused funtion argument. To fix, simply remove it or mark as explicitly unused by prefixing with underscore `_` e.g. `_unused_arg`.
+- `comparison-with-itself` - redundant comparison like e.g. `x == x` which is always true. To fix, simply remove that expression.
 
 ### Class checks
 
-- `private-method-call`
-- `class-definitions-order`
+- `private-method-call` - private (prefixed with underscore `_`) function was called. E.g. `player._private_func()`. To fix, redesign your approach so that private function is not being called.
+- `class-definitions-order` - class statements are not in order. The order should be:
+  - `tool`
+  - `classname`
+  - `extends`
+  - signals
+  - enums
+  - constants
+  - exports
+  - public variables
+  - private variables (prefixed with underscore `_`)
+  - `onready` public variables
+  - `onready` private variables (prefixed with underscore `_`)
+  - other statements
 
 ### Design checks
 
-- `max-public-methods`
-- `function-arguments-number`
+- `max-public-methods` - validates maximum number of public methods (class-level functions).
+- `function-arguments-number` - validates number of function arguments.
 
 ### Format checks
 
-- `max-file-lines`
-- `trailing-whitespace`
-- `max-line-length`
-- `tab-characters`
-- `mixed-tabs-and-spaces`
+- `max-file-lines` - validates maximum number of file lines.
+- `trailing-whitespace` - validates if any trailing whitespaces are present.
+- `max-line-length` - validates maxium line length for each line.
+- `mixed-tabs-and-spaces` - validates if either only tabs or only spaces are used for indentation.
 
 ### Misc checks
 
-- `excluded_directories`
-- `no-elif-return`
-- `no-else-return`
+- `no-elif-return` - validates if unnecessary `elif` is present in case `if` body was ended with `return`.
+- `no-else-return` - validates if unnecessary `else` is present in case `if` (and each `elif`) body was ended with `return`.
