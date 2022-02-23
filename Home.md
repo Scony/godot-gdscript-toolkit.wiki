@@ -13,6 +13,7 @@ At the moment it provides:
 - [Installation](Installation)
 - [Parser - `gdparse`](Parser)
 - [Linter - `gdlint`](Linter)
+- [Formatter - `gdformat`](Formatter)
 
 ## Quickstart
 
