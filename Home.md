@@ -10,10 +10,10 @@ At the moment it provides:
 
 ## Topics
 
-- [Installation](Installation)
-- [Parser - `gdparse`](Parser)
-- [Linter - `gdlint`](Linter)
-- [Formatter - `gdformat`](Formatter)
+- [Installation](1.%20Installation)
+- [Parser - `gdparse`](2.%20Parser)
+- [Linter - `gdlint`](3.%20Linter)
+- [Formatter - `gdformat`](4.%20Formatter)
 
 ## Quickstart
 
