@@ -14,6 +14,7 @@ At the moment it provides:
 - [Parser - `gdparse`](2.%20Parser)
 - [Linter - `gdlint`](3.%20Linter)
 - [Formatter - `gdformat`](4.%20Formatter)
+- [Development](5.%20Development)
 
 ## Quickstart
 
