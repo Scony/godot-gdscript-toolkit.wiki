@@ -21,6 +21,8 @@ At the moment it provides:
 - Install the latest stable version:
 ```
 pip3 install gdtoolkit
+# or
+pipx install gdtoolkit
 ```
 
 - Format the file:
