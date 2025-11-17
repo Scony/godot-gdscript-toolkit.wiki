@@ -6,7 +6,6 @@ At the moment it provides:
 - **linter** - application that looks for potential problems in the code.
 - **parser** - application that checks if the code conforms to the GDScript syntax.
 - **emacs mode** - module that allows one to format GDScript buffers inplace.
-- **VSCode extension** - extension that allows one to format and re-order GDScript code within Visual Studio Code.
 
 ## Topics
 
